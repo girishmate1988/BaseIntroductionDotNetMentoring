@@ -1,0 +1,16 @@
+<Project>
+
+  <!-- Short output folders: Visual Studio's MSBuild fails on paths of 260 characters or more. -->
+  <PropertyGroup>
+    <ShortProjectName>$(MSBuildProjectName)</ShortProjectName>
+    <ShortProjectName Condition="'$(MSBuildProjectName)' == 'CartService.Tests.Unit'">UT</ShortProjectName>
+    <ShortProjectName Condition="'$(MSBuildProjectName)' == 'CartService.Tests.Integration'">IT</ShortProjectName>
+
+    <BaseIntermediateOutputPath>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'out', 'obj', '$(ShortProjectName)'))</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'out', 'bin', '$(ShortProjectName)'))</BaseOutputPath>
+
+    <!-- Stops leftover files in the old bin/obj folders from being compiled. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>

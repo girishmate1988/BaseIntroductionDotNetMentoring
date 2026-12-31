@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CartService.Api/CartService.Api.csproj" />
+    <Project Path="src/CartService.BLL/CartService.BLL.csproj" />
+    <Project Path="src/CartService.DAL/CartService.DAL.csproj" />
+    <Project Path="src/CartService.Domain/CartService.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CartService.Tests.Integration/CartService.Tests.Integration.csproj" />
+    <Project Path="tests/CartService.Tests.Unit/CartService.Tests.Unit.csproj" />
+  </Folder>
+</Solution>
